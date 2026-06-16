@@ -34,6 +34,87 @@ This is a small program in which you can create a To-Do-List
 
 ## Future ideas:
 - Clear screen after every selection
-- Improve code structure by avoiding global variables
 - Give tasks due-dates
-- Check off tasks as completed, without deleting them
+- Check off tasks as completed, without deleting them (half-way done)
+
+# todo-app — Changelog
+
+### Major Changes (Architecture Upgrade)
+
+- Migrated from simple string-based tasks to structured task objects  
+  - Before: `"Buy milk"`  
+  - Now: `{"name": "Buy milk", "status": True}`
+
+- Switched persistence format from `tasks.txt` (plain text) to `tasks.json` (structured JSON storage)
+
+---
+
+## Features
+
+### Add Task
+- Users can add new tasks via CLI
+- Each task is stored as a dictionary with:
+  - `name` (string)
+  - `status` (boolean, default: True)
+
+---
+
+### View Tasks
+- Displays all tasks in a numbered list
+- Converts internal status into readable format:
+  - True → Not done
+  - False → Done
+- Shows only user-relevant information (no raw data structures)
+
+---
+
+### Remove Task
+- Users can remove tasks by selecting a number
+- Validates input range
+- Displays confirmation using task name only
+- Automatically saves changes after removal
+
+---
+
+### Save System
+- Automatically saves after:
+  - Adding a task
+  - Removing a task
+  - Resetting the task list
+- Uses JSON format for persistent storage
+
+---
+
+### Load System
+- Loads tasks from `tasks.json` on startup
+- Handles:
+  - Missing file (FileNotFoundError)
+  - Invalid JSON (JSONDecodeError)
+- Falls back to recovery mode if loading fails
+
+---
+
+### Recovery Mode (Broken File Handler)
+- If the file is missing or invalid:
+  - User can exit the program
+  - Or reset to a new empty task list
+- Ensures program always starts in a usable state
+
+---
+
+## Improvements Made
+
+- Replaced raw string storage with structured task objects
+- Fixed inconsistent task display in view function
+- Standardized output formatting across all features
+- Introduced persistent JSON-based storage
+- Improved consistency between all user-facing outputs
+
+---
+
+## Current Data Model
+
+Tasks are stored as:
+
+```python
+{"name": str, "status": bool}
