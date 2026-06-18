@@ -35,7 +35,6 @@ This is a small program in which you can create a To-Do-List
 ## Future ideas:
 - Clear screen after every selection
 - Give tasks due-dates
-- Check off tasks as completed, without deleting them (half-way done)
 
 # todo-app — Changelog
 
@@ -102,6 +101,18 @@ This is a small program in which you can create a To-Do-List
 
 ---
 
+### Checking Tasks as done
+- In a new option in the main menu, you can now check tasks as completed.
+
+---
+
+### Added Start sequence
+- A start sequence will now guide you after opening the program
+- It checks wether or not you already have a saved list
+     - It'll lead you through the process depending on the result
+
+---
+
 ## Improvements Made
 
 - Replaced raw string storage with structured task objects
@@ -109,6 +120,8 @@ This is a small program in which you can create a To-Do-List
 - Standardized output formatting across all features
 - Introduced persistent JSON-based storage
 - Improved consistency between all user-facing outputs
+- Added Start sequence
+- Tasks can now be marked as complete
 
 ---
 
